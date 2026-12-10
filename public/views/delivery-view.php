@@ -127,6 +127,8 @@ require_once(__DIR__ . '/../../private/initialize.php');
     <script src="<?= app_asset_url('js/ws.js') ?>"></script>
     <script src="<?= app_asset_url('js/shared.js') ?>"></script>
     <script>
+    window.CSRF_TOKEN = <?= json_encode(csrf_token()) ?>;
+
     // --- DOM helpers for card rendering ---
     function createOrderCard(order) {
         const items = order.items || [];
