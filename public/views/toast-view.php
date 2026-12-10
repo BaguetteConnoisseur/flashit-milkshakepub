@@ -50,7 +50,6 @@ require_once(PRIVATE_PATH . '/src/database/db.php');
         }
 
         .summary-panel {
-            margin-top: 0.75rem;
             background: #f9fafb;
             border: 1px solid #e5e7eb;
             border-radius: 10px;
