@@ -7,6 +7,7 @@ if (typeof isPublicView !== 'undefined' && isPublicView) {
 }
 
 const ws = new WebSocket(wsUrl);
+window.isOrderWebSocketConnected = () => ws.readyState === WebSocket.OPEN;
 
 ws.onopen = () => {
     setStatus('live');

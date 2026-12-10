@@ -11,6 +11,13 @@
 
 // --- 1. Modal open/close and quantity adjustment ---
 const CASHIER_APP_BASE_PATH = window.APP_BASE_PATH || '';
+
+function refreshOrderListIfSocketUnavailable() {
+    const socketConnected = typeof window.isOrderWebSocketConnected === 'function'
+        && window.isOrderWebSocketConnected();
+    if (!socketConnected && typeof updateOrderList === 'function') updateOrderList();
+}
+
 function openCreateOrderModal() {
     initializeCreateOrderRows();
     document.getElementById('create-order-modal').style.display = 'flex';
@@ -236,7 +243,7 @@ function attachOrderModalHandlers(modal) {
             }
 
             removeOrderModal();
-            if (typeof updateOrderList === 'function') updateOrderList();
+            refreshOrderListIfSocketUnavailable();
         } catch (err) {
             console.error(err.message || err);
         }
@@ -364,7 +371,7 @@ document.getElementById('create-order-form').addEventListener('submit', async fu
         const data = await resp.json();
         if (resp.ok && data.ok) {
             closeCreateOrderModal();
-            if (typeof updateOrderList === 'function') updateOrderList();
+            refreshOrderListIfSocketUnavailable();
         } else {
             console.error(data.error || 'Kunde inte skapa beställning.');
         }

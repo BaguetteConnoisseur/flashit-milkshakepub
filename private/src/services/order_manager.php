@@ -257,12 +257,16 @@ class OrderManager {
         }
     }
 
-    public function updateOrder(int $orderId, string $mainStatus, string $mainComment, array $itemStatuses, array $itemComments): void {
+    public function updateOrder(int $orderId, string $mainStatus, string $mainComment, array $itemStatuses, array $itemComments, string $orderOrigin): void {
+        if (!in_array($orderOrigin, ['customer', 'staff'], true)) {
+            throw new InvalidArgumentException('Invalid order origin');
+        }
+
         $this->db->beginTransaction();
 
         try {
-            $stmt = $this->db->prepare("UPDATE orders SET status = ?, order_comment = ? WHERE order_id = ? AND event_id = ?");
-            $stmt->execute([$mainStatus, $mainComment, $orderId, $this->eventId]);
+            $stmt = $this->db->prepare("UPDATE orders SET status = ?, order_comment = ?, order_origin = ? WHERE order_id = ? AND event_id = ?");
+            $stmt->execute([$mainStatus, $mainComment, $orderOrigin, $orderId, $this->eventId]);
 
             foreach ($itemStatuses as $itemId => $status) {
                 $comment = $itemComments[$itemId] ?? '';

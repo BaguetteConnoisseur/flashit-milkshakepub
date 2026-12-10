@@ -27,7 +27,8 @@ if (isset($_POST['update_order'])) {
             $main_status,
             $main_comment,
             $_POST['oi_status'] ?? [],
-            $_POST['oi_comment'] ?? []
+            $_POST['oi_comment'] ?? [],
+            isset($_POST['is_staff_order']) ? 'staff' : 'customer'
         );
 
         broadcast([
@@ -127,7 +128,7 @@ if ($ajaxModalOnly) {
                 <input type="hidden" name="order_id" value="<?= $modal_order['order_id'] ?>">
 
                 <div class="modal-body">
-                    <div class="row-split" style="margin-bottom: 1rem;">
+                    <div class="row-split">
                         <div class="form-group">
                             <label>Beställningsstatus</label>
                             <select name="main_status">
@@ -142,6 +143,12 @@ if ($ajaxModalOnly) {
                             <label>Huvudkommentar</label>
                             <input type="text" name="main_comment" value="<?= htmlspecialchars($modal_order['order_comment'] ?? '') ?>">
                         </div>
+                    </div>
+                    <div class="form-group">
+                        <label style="display:flex; gap:0.5rem; align-items:center; cursor:pointer; font-weight:500;">
+                            <input type="checkbox" name="is_staff_order" value="1" style="width:auto; margin:0;" <?= ($modal_order['order_origin'] ?? 'customer') === 'staff' ? 'checked' : '' ?>>
+                            Personalbeställning
+                        </label>
                     </div>
 
                     <h3 style="border-bottom:1px solid var(--border); padding-bottom:0.5rem; margin-bottom:1rem;">Artiklar</h3>

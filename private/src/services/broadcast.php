@@ -31,6 +31,5 @@ function broadcast($data) {
         error_log('Broadcast cURL error: ' . curl_error($ch));
     }
 
-    curl_close($ch);
     return $response;
 }
