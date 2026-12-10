@@ -183,9 +183,9 @@ $pubHistory = $db->query("SELECT e.event_id, e.event_name, e.started_at, e.ended
 $hasMorePubHistory = count($pubHistory) > $pubHistoryInitialVisible;
 
 // Revenue calculator for active pub sales
-$comboPriceInput = $_GET['combo_price'] ?? '35';
-$milkshakePriceInput = $_GET['milkshake_price'] ?? '20';
-$toastPriceInput = $_GET['toast_price'] ?? '20';
+$comboPriceInput = $_GET['combo_price'] ?? '40';
+$milkshakePriceInput = $_GET['milkshake_price'] ?? '25';
+$toastPriceInput = $_GET['toast_price'] ?? '25';
 $pricingCalculationRequested = isset($_GET['calculate_revenue']);
 $pricingError = null;
 $pubRevenue = null;
